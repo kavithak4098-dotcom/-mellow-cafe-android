@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211e19">
+<title>MELLOW CAFÉ | Nalgonda</title>
+<style>
+:root{--ink:#242019;--cream:#f7f2e9;--sand:#e8ddca;--gold:#a7834f;--muted:#766d60}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--ink);color:var(--cream);text-align:center;padding:25px 16px}
+.logo{font-family:Georgia,serif;font-size:clamp(34px,9vw,48px);letter-spacing:7px}
+.tagline{font-size:10px;letter-spacing:5px;margin-top:8px;color:#d8c5a5}
+nav{display:flex;justify-content:center;gap:23px;flex-wrap:wrap;background:#302a22;padding:15px 10px}
+nav a{color:#fff;text-decoration:none;font-size:11px;letter-spacing:1.5px}
+.hero{min-height:360px;display:grid;place-content:center;text-align:center;padding:55px 20px;background:linear-gradient(135deg,#e8ddca,#f7f2e9)}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);margin-bottom:17px}
+.hero h1{font:clamp(38px,9vw,60px)/1.1 Georgia,serif;margin-bottom:17px}
+.hero p{color:var(--muted);line-height:1.8;font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:white;text-decoration:none;padding:14px 25px;margin:24px auto 0;font-size:11px;letter-spacing:2px;border:0;cursor:pointer}
+section{padding:55px 18px;max-width:1050px;margin:auto}
+h2{text-align:center;font:34px Georgia,serif}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 28px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{border:1px solid #b9aa94;background:transparent;padding:10px 15px;color:var(--ink);cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--ink);color:white}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.item{background:#fffdf8;border:1px solid #e9dfd0;padding:18px}
+.item .emoji{font-size:25px;margin-bottom:12px}
+.item h3{font:18px Georgia,serif;margin-bottom:8px}
+.item p{font-size:12px;color:var(--muted);min-height:30px;line-height:1.5}
+.price{display:block;margin-top:13px;color:#89683c;font-weight:bold}
+.note{text-align:center;font-size:11px;color:var(--muted);margin-top:20px}
+.about{background:var(--sand);max-width:none;text-align:center}
+.about-inner{max-width:700px;margin:auto}
+.about p{line-height:1.9;color:#62584b;font-size:14px;margin-top:18px}
+.contact{text-align:center}
+.contact p{color:var(--muted);line-height:1.9;font-size:14px}
+footer{background:var(--ink);color:#eee3d2;text-align:center;padding:28px 15px;font-size:12px;line-height:2}
+footer span{color:#c6a878}
+@media(min-width:700px){.menu{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MELLOW</div>
+  <div class="tagline">C A F É</div>
+</header>
+<nav>
+  <a href="#home">HOME</a><a href="#menu">MENU</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+</nav>
+<main>
+  <div class="hero" id="home">
+    <div class="eyebrow">COFFEE • BITES • GOOD VIBES</div>
+    <h1>Stay a little<br>longer.</h1>
+    <p>Good coffee. Delicious bites. Beautiful moments.<br>Find your happy place at MELLOW CAFÉ.</p>
+    <a class="btn" href="#menu">EXPLORE OUR MENU</a>
+  </div>
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <p class="sub">Simple favourites, made for good moments.</p>
+    <div class="filters">
+      <button class="active" data-filter="All">All</button>
+      <button data-filter="Coffee">Coffee</button>
+      <button data-filter="Drinks">Drinks</button>
+      <button data-filter="Snacks">Snacks</button>
+    </div>
+    <div class="menu" id="menuItems"></div>
+    <p class="note">Prices shown are sample prices and can be updated to match your café menu.</p>
+  </section>
+  <section class="about" id="about">
+    <div class="about-inner">
+      <h2>A little pause in your day.</h2>
+      <p>MELLOW CAFÉ is a cosy place to slow down, catch up with friends and enjoy your favourite café treats. Drop by, relax and make yourself at home.</p>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <h2>Come say hello</h2>
+    <p style="margin-top:16px">MELLOW CAFÉ<br>Nalgonda, Telangana</p>
+    <p style="margin-top:12px">For enquiries and orders, visit us at the café.</p>
+  </section>
+</main>
+<footer>
+  <div style="font:25px Georgia,serif;letter-spacing:4px">MELLOW CAFÉ</div>
+  <span>GOOD COFFEE. GOOD MOOD.</span><br>
+  © 2026 MELLOW CAFÉ · Nalgonda
+</footer>
+<script>
+const products=[
+ ["Coffee","☕","Classic Hot Coffee","A comforting café classic",40],
+ ["Coffee","☕","Cappuccino","Smooth coffee with creamy milk",90],
+ ["Coffee","☕","Cafe Latte","Espresso with steamed milk",100],
+ ["Coffee","☕","Cold Coffee","Chilled, creamy and refreshing",100],
+ ["Coffee","☕","Mocha","Coffee with a chocolate touch",120],
+ ["Drinks","🥤","Fresh Lime Soda","A fizzy citrus refreshment",50],
+ ["Drinks","🍋","Fresh Lime Juice","Freshly squeezed and cool",40],
+ ["Drinks","🥤","Chocolate Milkshake","Rich and chocolatey",100],
+ ["Drinks","🍓","Strawberry Milkshake","Sweet, fruity and creamy",110],
+ ["Drinks","🥭","Mango Milkshake","A fruity favourite",110],
+ ["Snacks","🥪","Veg Sandwich","A light and tasty bite",70],
+ ["Snacks","🥪","Cheese Sandwich","Toasty with cheesy goodness",90],
+ ["Snacks","🍟","French Fries","Crispy golden potato fries",80],
+ ["Snacks","🍟","Peri Peri Fries","Fries with a spicy kick",100],
+ ["Snacks","🍔","Veg Burger","A satisfying café burger",100],
+ ["Snacks","🍕","Veg Pizza","A cheesy vegetable topping",140],
+ ["Snacks","🍜","Veg Noodles","Wok-tossed noodles",100],
+ ["Snacks","🥟","Veg Momos","Steamed snack with dip",90],
+ ["Snacks","🍞","Garlic Bread","Toasted with garlic flavour",80],
+ ["Snacks","🍰","Brownie","A little chocolate happiness",70]
+];
+const container=document.getElementById("menuItems");
+function render(category="All"){
+ container.innerHTML="";
+ products.filter(p=>category==="All"||p[0]===category).forEach(p=>{
+  const card=document.createElement("article");card.className="item";
+  card.innerHTML=`<div class="emoji">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p><span class="price">₹${p[4]}</span>`;
+  container.appendChild(card);
+ });
+}
+document.querySelectorAll(".filters button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");render(button.dataset.filter);
+ });
+});
+render();
+</script>
+</body>
+</html>
